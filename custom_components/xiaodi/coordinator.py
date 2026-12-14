@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import logging
 import re
-from datetime import datetime, timedelta
+from datetime import timedelta
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntryAuthFailed
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from .api import XiaodiApi, XiaodiApiError, XiaodiAuthError
 from .const import DEFAULT_SCAN_INTERVAL, DOMAIN, EVENT_UNLOCK
@@ -61,7 +62,7 @@ class XiaodiCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
         if self._lock_mac:
             locks = [lk for lk in locks if lk.get("lockmac") == self._lock_mac]
 
-        today = datetime.now().date().isoformat()
+        today = dt_util.now().date().isoformat()
         result: dict[str, dict[str, Any]] = {}
         for lock in locks:
             mac = lock.get("lockmac")
